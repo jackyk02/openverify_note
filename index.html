@@ -103,7 +103,7 @@
 
 <div class="props">
   <div class="row"><div class="k">📅 Date</div><div class="v">November 21, 2026</div></div>
-  <div class="row"><div class="k">🔄 Updated</div><div class="v">November 26, 2026</div></div>
+  <div class="row"><div class="k">🔄 Updated</div><div class="v">December 1, 2026</div></div>
   <div class="row"><div class="k">🏷️ Type</div><div class="v"><span class="pill blue">Advisor meeting</span><span class="pill purple">Proposal</span></div></div>
   <div class="row"><div class="k">🔵 Status</div><div class="v"><span class="pill yellow">In progress</span></div></div>
   <div class="row"><div class="k">🏢 Partners</div><div class="v"><span class="pill green">NVIDIA</span><span class="pill gray">Thinking Machines</span><span class="pill orange">Databricks</span><span class="pill blue">Google</span><span class="pill purple">Lambda</span><span class="pill red">Genentech</span><span class="pill pink">Stanford Law</span></div></div>
@@ -115,6 +115,7 @@
 </div></div>
 <div class="callout"><div class="ci">📝</div><div>
   <p><strong>Update, November 26:</strong> the paper now separates the <a href="#position">spectrum, the dimensions, and scaling</a>, brings in two more bodies of literature, and adds a <a href="#interviews">survey methodology and IRB check</a>.</p>
+  <p><strong>Update, December 1:</strong> the <a href="#dimensions">dimensions</a> are consolidated (risk and safety combined, reliability added), and the <a href="#literature">literature section</a> now lists references.</p>
 </div></div>
 
 <div class="cols">
@@ -197,16 +198,20 @@
   <li><strong>Keep the paper simple.</strong> The five-tier view stays as the presentation. A fuller verifiability matrix (tasks × dimensions) is built up over time.</li>
 </ul>
 
-<h3>2. The verification dimensions: what constrains us</h3>
+<h3 id="dimensions">2. The verification dimensions: what constrains us</h3>
 <p>The spectrum orders tasks by ground-truth availability: whether reliable ground truth exists and how accessible it is. Verifiability is not one-dimensional, so each task is also described along these dimensions:</p>
 <table>
   <tr><th style="width:150px">Dimension</th><th>Description</th><th style="width:200px">Where it stands in this note</th></tr>
-  <tr><td>Fidelity</td><td>How closely a verifier agrees with a reliable reference; accuracy and agreement between verifiers</td><td>Metrics already reported (<a href="#evidence">Section 3</a>)</td></tr>
+  <tr><td>Fidelity</td><td>How closely a verifier agrees with a reliable reference</td><td>Metrics already reported (<a href="#evidence">Section 3</a>)</td></tr>
+  <tr><td>Reliability (consistency)</td><td>What to expect from an approximate verifier: its false-positive and false-negative rates, how often and under what conditions it is correct over repeated tries, and how well verifiers agree with each other</td><td>Not yet reported; added to the survey and the verifier card</td></tr>
   <tr><td>Cost &amp; latency</td><td>Compute, time, financial cost, and human effort</td><td>The focus trade-off (<a href="#evidence">Section 3</a>)</td></tr>
-  <tr><td>Reversibility</td><td>Whether an incorrect action can be undone; includes transactional properties such as atomicity, isolation, and idempotency</td><td>Not yet measured; added to the survey</td></tr>
-  <tr><td>Failure consequences</td><td>The severity of failing to verify an action</td><td>Partly in interview Part B; added to the survey</td></tr>
+  <tr><td>Risk and safety</td><td>What is at stake when verification fails. Combines three aspects:
+    <ul>
+      <li><strong>Reversibility:</strong> whether an incorrect action can be undone, including transactional properties such as atomicity, isolation, and idempotency</li>
+      <li><strong>Failure consequences:</strong> the severity of failing to verify an action</li>
+      <li><strong>Behavioral safety:</strong> whether the behavior that produces an outcome is safe, not only the final outcome</li>
+    </ul></td><td>Not yet measured; added to the survey</td></tr>
   <tr><td>Subjectivity</td><td>Whether correctness depends on human preferences</td><td>Tier 5 of the spectrum</td></tr>
-  <tr><td>Behavioral safety</td><td>Whether the behavior that produces an outcome is safe, not only the final outcome</td><td>Not yet measured; added to the survey</td></tr>
 </table>
 <ul>
   <li><strong>Verification Fidelity:</strong> Establish domain-appropriate metrics for measuring how closely lightweight verifiers approximate trusted reference evaluations, including objective outcomes, expert judgments, and human preferences.</li>
@@ -220,7 +225,7 @@
   <li><strong>OpenVerify Community:</strong> Establish shared benchmarks, reporting standards, open verifier models, and cross-industry case studies to systematically measure and advance the frontier of verifiability.</li>
 </ul>
 
-<h3>Literature to incorporate</h3>
+<h3 id="literature">Literature to incorporate</h3>
 <h4>Transactional semantics</h4>
 <ul>
   <li>Research that applies traditional distributed-computing concepts to agentic systems: rollback and reversibility, idempotency, atomicity, isolation, and transactional correctness.</li>
@@ -231,6 +236,17 @@
   <li>Research showing that even benign, well-specified agent tasks can lead to unsafe actions after small environmental changes, such as a missing file.</li>
   <li>This draws the line between verifying the final outcome and verifying the behavior that produces it.</li>
 </ul>
+<h4>References</h4>
+<table>
+  <tr><th style="width:140px">Topic</th><th>Reference</th><th>Relevance</th></tr>
+  <tr><td rowspan="2">Safety and security</td><td><a href="https://arxiv.org/abs/2605.19149">Agent Meltdowns: The Road to Hell Is Paved with Helpful Agents</a> (arXiv, 2026)</td><td>Unsafe behavior with benign intent in normal environments: agents act unsafely in response to benign environmental errors</td></tr>
+  <tr><td><a href="https://arxiv.org/abs/2609.26682">From Alignment to Access Control: A Framework for GenAI Policy Enforcement</a> (arXiv, 2026)</td><td>Companion paper to a USENIX Security 2026 Enigma talk: how GenAI applications define and enforce policy</td></tr>
+  <tr><td>Reversibility</td><td><a href="https://arxiv.org/abs/2404.06921">GoEX: Perspectives and Designs Towards a Runtime for Autonomous LLM Applications</a> (arXiv, 2024)</td><td>Post-facto validation of LLM actions, built on undo and damage confinement</td></tr>
+  <tr><td>Simulation</td><td><a href="https://llm-d.ai/blog/blis-evolving-llm-d-at-simulation-speed#what-is-blis">BLIS: Evolving llm-d at Simulation Speed</a> (llm-d blog, 2026)</td><td>Inference simulation: evaluating serving policies in a calibrated simulator before running them on a GPU cluster</td></tr>
+  <tr><td>IT verification challenges and approaches</td><td><a href="https://openreview.net/forum?id=YcWFCquBYo#discussion">Paper from the ITBench authors</a> (NeurIPS 2026, OpenReview)</td><td>Verification challenges and approaches for IT automation agents</td></tr>
+  <tr><td rowspan="2">Verification scaling</td><td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/51173cf34c5faac9796a47dc2fdd3a71-Abstract-Conference.html">Are More LLM Calls All You Need? Towards the Scaling Properties of Compound AI Systems</a> (NeurIPS 2024)</td><td>How the number of LLM calls affects vote-based compound systems: performance can rise and then fall</td></tr>
+  <tr><td><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=_3bbpWoAAAAJ&amp;sortby=pubdate&amp;citation_for_view=_3bbpWoAAAAJ:_FxGoFyzp5QC">Google Scholar entry</a></td><td>Further reference on verification scaling</td></tr>
+</table>
 
 <!-- 3 -->
 <h2 id="evidence">3. Evidence for the Thesis</h2>
@@ -309,10 +325,15 @@
 
 <h3>2. Dimensions: not yet measured</h3>
 <ul>
-  <li><strong>Reversibility:</strong> no case study reports whether a wrong action could be undone.</li>
-  <li><strong>Failure consequences:</strong> interview Part B asks what one wrongly accepted output costs, but no case study reports severity yet.</li>
-  <li><strong>Behavioral safety:</strong> the case studies report outcome metrics such as success, pass, and collision rates. None separately checks the behavior that produced the outcome.</li>
-  <li>All three are being added to the survey (<a href="#interviews">Section 5</a>).</li>
+  <li><strong>Reliability (consistency):</strong> repeated evaluations already improve accuracy (scaling axis a), but no case study here reports false-positive and false-negative rates, or the conditions under which the verifier is wrong.</li>
+  <li><strong>Risk and safety:</strong>
+    <ul>
+      <li>Reversibility: no case study reports whether a wrong action could be undone.</li>
+      <li>Failure consequences: interview Part B asks what one wrongly accepted output costs, but no case study reports severity yet.</li>
+      <li>Behavioral safety: the case studies report outcome metrics such as success, pass, and collision rates. None separately checks the behavior that produced the outcome.</li>
+    </ul>
+  </li>
+  <li>Both are being added to the survey (<a href="#interviews">Section 5</a>).</li>
 </ul>
 
 <h3>3. Scaling: three axes, each with a cost–fidelity–latency trade-off</h3>
@@ -493,9 +514,10 @@
   <tr><td><span class="pill green">Cost</span></td><td>What does it cost, and how long does it take, to get ground truth for one output?</td></tr>
   <tr><td><span class="pill blue">Reliability</span></td><td>How often do two trusted evaluators disagree on the same output?</td></tr>
   <tr><td><span class="pill yellow">Tier</span></td><td>Which tier of the spectrum best describes the task today, and does that match where we placed it?</td></tr>
-  <tr><td><span class="pill red">Reversibility</span></td><td>If the agent takes a wrong action, can it be undone? How, and at what cost?</td></tr>
-  <tr><td><span class="pill orange">Consequences</span></td><td>What is the worst realistic result of accepting a wrong output?</td></tr>
-  <tr><td><span class="pill purple">Behavior</span></td><td>Do you check how the agent reached its result, or only the final result?</td></tr>
+  <tr><td><span class="pill red">Risk &amp; safety</span></td><td>If the agent takes a wrong action, can it be undone? How, and at what cost?</td></tr>
+  <tr><td><span class="pill red">Risk &amp; safety</span></td><td>What is the worst realistic result of accepting a wrong output?</td></tr>
+  <tr><td><span class="pill red">Risk &amp; safety</span></td><td>Do you check how the agent reached its result, or only the final result?</td></tr>
+  <tr><td><span class="pill purple">Consistency</span></td><td>If the same check runs again on the same output, how often does the verdict change? When does it tend to be wrong?</td></tr>
 </table>
 
 <!-- 6 -->
@@ -515,12 +537,12 @@
     <tr><td>Task and tier</td><td>The domain, the output being verified, and its tier on the spectrum</td></tr>
     <tr><td>Trusted reference</td><td>What counts as ground truth, who or what produces it, and what it costs to obtain</td></tr>
     <tr><td>Verifier</td><td>Model, method (LLM-as-a-Verifier, CLM, fine-tuned), and compute setting: score granularity, repeated evaluations, criteria</td></tr>
-    <tr><td>Fidelity</td><td>The headline metric against the trusted reference, with false-accept and false-reject rates</td></tr>
+    <tr><td>Fidelity</td><td>The headline metric against the trusted reference</td></tr>
+    <tr><td>Reliability</td><td>False-accept and false-reject rates, and how consistent the verdict is over repeated tries and across conditions</td></tr>
     <tr><td>Cost</td><td>Cost per verification</td></tr>
     <tr><td>Latency</td><td>Time per verification</td></tr>
     <tr><td>Downstream effect</td><td>Task success with vs. without the verifier</td></tr>
-    <tr><td>Risk profile</td><td>Whether a wrong action can be undone, and the severity of a missed failure</td></tr>
-    <tr><td>What is verified</td><td>The final outcome, the behavior that produced it, or both</td></tr>
+    <tr><td>Risk and safety</td><td>Whether a wrong action can be undone, the severity of a missed failure, and whether the behavior is verified or only the final outcome</td></tr>
   </table></div>
 </details>
 <div class="callout"><div class="ci">❓</div><div><p><strong>Question for discussion:</strong> Is there anything else we can do to build a stronger community?</p></div></div>
@@ -546,11 +568,11 @@
   <li>Settle the thesis (draft in Section 2) and the reporting standard (draft verifier card in Section 6)</li>
   <li>Confirm each case study’s tier and pick a headline fidelity metric per tier</li>
   <li>Send the schema to partner companies</li>
-  <li>Draft the survey: refine the questions to cover reversibility, failure consequences, and behavioral safety</li>
+  <li>Draft the survey: refine the questions to cover verifier reliability, and risk and safety (reversibility, failure consequences, behavioral safety)</li>
   <li>Share the revised survey with the MAP study authors for review</li>
   <li>Confirm Stanford IRB requirements before distributing the survey</li>
   <li>Conduct a small number of pilot interviews</li>
-  <li>Collect the transactional-semantics and safety literature</li>
+  <li>Collect the transactional-semantics and safety literature (first references are in Section 2)</li>
   <li>Explore incorporating longitudinal findings from the MAP study</li>
   <li>Follow up at next Tuesday’s lab meeting</li>
 </ul>
