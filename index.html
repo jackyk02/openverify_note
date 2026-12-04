@@ -116,7 +116,6 @@
 <div class="callout"><div class="ci">📝</div><div>
   <p><strong>Update, November 26:</strong> the paper now separates the <a href="#position">spectrum, the dimensions, and scaling</a>, brings in two more bodies of literature, and adds a <a href="#interviews">survey methodology and IRB check</a>.</p>
   <p><strong>Update, December 1:</strong> the <a href="#dimensions">dimensions</a> are consolidated (risk and safety combined, reliability added), and the <a href="#literature">literature section</a> now lists references.</p>
-  <p><strong>Update, December 4:</strong> added <a href="#eu-ai-act">the EU AI Act</a> and how its human-oversight requirements map onto the verifiability spectrum.</p>
 </div></div>
 
 <div class="cols">
@@ -248,52 +247,6 @@
   <tr><td rowspan="2">Verification scaling</td><td><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/51173cf34c5faac9796a47dc2fdd3a71-Abstract-Conference.html">Are More LLM Calls All You Need? Towards the Scaling Properties of Compound AI Systems</a> (NeurIPS 2024)</td><td>How the number of LLM calls affects vote-based compound systems: performance can rise and then fall</td></tr>
   <tr><td><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=_3bbpWoAAAAJ&amp;sortby=pubdate&amp;citation_for_view=_3bbpWoAAAAJ:_FxGoFyzp5QC">Google Scholar entry</a></td><td>Further reference on verification scaling</td></tr>
 </table>
-
-<h3 id="eu-ai-act">Regulation: the EU AI Act</h3>
-<p>Under the EU AI Act (Regulation (EU) 2024/1689), <strong>mandatory human oversight</strong> applies to <strong>high-risk AI systems</strong> (Article 14), alongside GDPR Article 22 for automated individual decision-making. Low-risk and general-purpose tasks do not legally require human-in-the-loop review unless they are deployed in a high-risk domain. High-risk covers regulated safety products (Annex I: medical devices, vehicles, machinery) and the standalone use cases in Annex III:</p>
-<table>
-  <tr><th style="width:170px">Domain (Annex III)</th><th>Tasks requiring human oversight</th></tr>
-  <tr><td>Biometrics</td><td>Remote biometric identification (an identification must be confirmed by <strong>two separate people</strong> before action is taken, except in narrow law-enforcement and border cases), emotion recognition, biometric categorization</td></tr>
-  <tr><td>Employment &amp; HR</td><td>Screening and filtering CVs, evaluating candidates, decisions on promotion, task allocation, monitoring, or termination</td></tr>
-  <tr><td>Essential private &amp; public services</td><td>Credit scoring, eligibility for public benefits and healthcare, life and health insurance pricing, emergency call dispatch</td></tr>
-  <tr><td>Education &amp; vocational training</td><td>Admissions, evaluating learning outcomes, grading exams, monitoring prohibited behavior during tests</td></tr>
-  <tr><td>Critical infrastructure</td><td>Safety components in road traffic, water, gas, heating, and electricity</td></tr>
-  <tr><td>Law enforcement, migration &amp; justice</td><td>Assessing evidence reliability, polygraphs, profiling, asylum and visa applications, assisting judges with legal research and fact interpretation</td></tr>
-</table>
-<p>Compliance is split between the <strong>provider</strong> (who builds the model and interface) and the <strong>deployer</strong> (who runs it in production). Article 14(4) sets five functional requirements:</p>
-<ol>
-  <li><strong>Monitoring and anomaly detection:</strong> overseers understand the system’s capabilities and limits, so they can spot dysfunction, drift, or unexpected outputs.</li>
-  <li><strong>Mitigating automation bias:</strong> the workflow counteracts the tendency to rubber-stamp AI outputs.</li>
-  <li><strong>Output interpretability:</strong> the interface shows confidence, reasoning, or other tools so the reviewer can judge why the AI produced an output.</li>
-  <li><strong>Override and reversal:</strong> the reviewer has the technical ability and the authority to disregard, override, or reverse any output.</li>
-  <li><strong>Safe interruption:</strong> a clear “stop” control halts the system into a safe state.</li>
-</ol>
-
-<h4>Mapping the Act onto our spectrum</h4>
-<div class="callout green"><div class="ci">⚖️</div><div>
-  <p><strong>The Act sorts tasks by risk; our spectrum sorts them by ground-truth availability.</strong> Risk is already one of our <a href="#dimensions">dimensions</a>, so the Act is a regulatory instance of the risk × verifiability matrix. Risk decides <em>whether</em> a human must oversee a task. The spectrum tier decides <em>how much of the checking</em> can be automated in support of that human.</p>
-</div></div>
-<p>The working principle: <strong>automate the verification, not the decision.</strong> Article 14 requires that a person can oversee, override, and stop the system; it does not require that the person do every check by hand. A verifier is the natural tool for requirements 1–3 and 5, while requirement 4 stays with the human.</p>
-<table>
-  <tr><th style="width:120px">Spectrum tier</th><th style="width:170px">High-risk examples</th><th>What can be automated</th><th style="width:150px">What stays human</th></tr>
-  <tr><td>1. Programmatic</td><td>Grid, water, and traffic safety components; vehicle and machinery limits (Annex I)</td><td>Hard invariant checks (simulators, formal constraints) run on every action and <strong>trip the stop mechanism automatically</strong>; full audit logging</td><td>Setting the invariants; restarting after a stop</td></tr>
-  <tr><td>2. Reference</td><td>Credit scoring, exam grading with answer keys, document completeness for visa or benefit applications, biometric identity match</td><td>Checking outputs against references; per-group error and disparity audits; flagging cases where model and verifier disagree</td><td>Final decision on each person; both confirmations under the two-person biometric rule</td></tr>
-  <tr><td>3. Delayed / expensive</td><td>Medical devices, autonomous driving, emergency dispatch</td><td>Simulation and learned verifiers as a pre-deployment gate; drift and anomaly monitoring in production (requirement 1)</td><td>Reviewing flagged cases; acting on outcomes that arrive later</td></tr>
-  <tr><td>4. Expert judgment</td><td>CV screening, promotion and termination, asylum, evidence reliability, judicial assistance, essay grading</td><td>Rubric scores with rationale and calibrated confidence (requirement 3); second-opinion verifier and randomized blind review to counter automation bias (requirement 2); triage of which cases need closest review</td><td>The decision itself, and any override or reversal (requirement 4)</td></tr>
-  <tr><td>5. Preference</td><td>Emotion recognition, biometric categorization</td><td>Little beyond logging and disagreement flags: no agreed ground truth to verify against</td><td>Essentially all of it. Several of these uses are also restricted or prohibited outright (Article 5)</td></tr>
-</table>
-<p><strong>Which current enforcement should be automated:</strong></p>
-<ul>
-  <li><strong>Monitoring (14(4)(a)):</strong> run a verifier on every output rather than sampling by hand. This is the clearest win, and its fidelity and reliability can be reported on the <a href="#ships">verifier card</a>.</li>
-  <li><strong>Interpretability (14(4)(c)):</strong> LLM-as-a-Verifier already returns a score and a rationale, which is the evidence the reviewer needs.</li>
-  <li><strong>Automation bias (14(4)(b)):</strong> route by disagreement. When the model and an independent verifier agree with high confidence, the human sees a lighter review; when they disagree, the human sees a full one. Blind spot checks measure whether reviewers are rubber-stamping.</li>
-  <li><strong>Stop (14(4)(e)):</strong> automate the trigger in the programmatic tier, where a violated invariant is unambiguous. Further right, the verifier raises an alert and a person decides.</li>
-  <li><strong>Override (14(4)(d)):</strong> do not automate. Automate the support around it: logging every override, and keeping actions reversible (the reversibility aspect of the risk dimension).</li>
-</ul>
-<ul>
-  <li><strong>For the paper:</strong> the further right a high-risk task sits, the less a verifier can replace the human, but the more it helps by deciding <em>where</em> the human looks. A position on “verification-assisted oversight” gives the spectrum a concrete policy use.</li>
-  <li><strong>Caveat:</strong> this is a research framing, not legal advice. The exact scope and application dates of the high-risk obligations should be checked with counsel before anything here goes into the paper.</li>
-</ul>
 
 <!-- 3 -->
 <h2 id="evidence">3. Evidence for the Thesis</h2>
